@@ -176,7 +176,7 @@ export function App() {
           </div>
 
           <span className="rounded-full bg-[#ffe7da] px-2.5 py-1 text-[11px] font-semibold text-[#87432a]">
-            08:00 น.
+            05:30 น.
           </span>
         </header>
 

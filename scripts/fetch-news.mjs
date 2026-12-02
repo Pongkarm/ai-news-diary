@@ -177,7 +177,7 @@ async function summarizeWithGemini(candidates, todayStr) {
       ? [primaryModel]
       : [primaryModel, 'gemini-3.5-flash-lite'];
 
-  const prompt = `คุณคือบรรณาธิการข่าว AI ประจำ "AI News Diary" ที่สรุปข่าวเช้าเวลา 08:00 น.
+  const prompt = `คุณคือบรรณาธิการข่าว AI ประจำ "AI News Diary" ที่สรุปข่าวเช้าเวลา 05:30 น.
 จากรายการข่าว AI ด้านล่าง (ประจำวันที่ ${todayStr}) ให้คัดเลือก 8 ถึง 12 ข่าวที่สำคัญ น่าสนใจ และหลากหลายหมวดหมู่ที่สุด (Model, Tools, Research, Business, Policy)
 
 ข้อกำหนด:
