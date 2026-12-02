@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/categoryfilter.tsx","./src/components/datesidebar.tsx","./src/components/newscard.tsx","./src/types/news.ts","./src/utils/dateformat.ts"],"version":"5.9.3"}

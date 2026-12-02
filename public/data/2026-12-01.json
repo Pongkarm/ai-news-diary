@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-01",
+  "generatedAt": "2026-12-01T01:00:00.000Z",
+  "moodNote": "เริ่มต้นเดือนใหม่กับข่าวฝั่ง Open-Source และความร่วมมือด้านโครงสร้างพื้นฐาน AI 🌿",
+  "items": [
+    {
+      "id": "2026-12-01-01",
+      "title": "โมเดล Open-Weight ขนาดเล็กชุดใหม่ทำคะแนนด้านคณิตศาสตร์เทียบเท่ารุ่นใหญ่",
+      "summary": "นักพัฒนาสาย Local AI เตรียมเฮเมื่อโมเดลขนาดกะทัดรัดที่รันบนโน้ตบุ๊กได้สามารถแก้โจทย์ตรรกะและเขียนสคริปต์ซับซ้อนได้ดีขึ้นอย่างก้าวกระโดด",
+      "keyTakeaway": "รัน AI เก่งๆ บนเครื่องตัวเองโดยไม่ต้องพึ่งคลาวด์ทำได้ง่ายขึ้น",
+      "category": "Model",
+      "emoji": "🧠",
+      "sourceName": "Hugging Face Blog",
+      "sourceUrl": "https://huggingface.co/blog",
+      "publishedAt": "2026-12-01T00:20:00.000Z",
+      "colorTheme": "peach"
+    },
+    {
+      "id": "2026-12-01-02",
+      "title": "ผู้ให้บริการคลาวด์จับมือสร้างศูนย์ข้อมูลพลังงานสะอาดสำหรับเทรน AI",
+      "summary": "ความต้องการไฟฟ้าจากดาต้าเซ็นเตอร์ AI ที่พุ่งสูง ทำให้บริษัทเทคเร่งลงทุนในพลังงานหมุนเวียนและระบบระบายความร้อนด้วยน้ำแบบปิด",
+      "keyTakeaway": "โครงสร้างพื้นฐานสีเขียวกลายเป็นจุดขายสำคัญของคลาวด์ยุค AI",
+      "category": "Business",
+      "emoji": "⚡",
+      "sourceName": "TechCrunch AI",
+      "sourceUrl": "https://techcrunch.com/category/artificial-intelligence/",
+      "publishedAt": "2026-11-30T21:10:00.000Z",
+      "colorTheme": "mint"
+    },
+    {
+      "id": "2026-12-01-03",
+      "title": "ปลั๊กอินแต่งภาพ AI เพิ่มฟีเจอร์ล็อกโทนสีและแสงให้คงที่ทั้งอัลบั้ม",
+      "summary": "ครีเอเตอร์สายออกแบบสามารถสั่งปรับแต่งภาพหลายสิบรูปพร้อมกันโดยคุมมู้ดแอนด์โทนให้เหมือนกันเป๊ะ ช่วยลดเวลาทำคอนเทนต์ลงมาก",
+      "keyTakeaway": "งานกราฟิกแบบชุดใหญ่ทำได้สม่ำเสมอและเร็วขึ้น",
+      "category": "Tools",
+      "emoji": "🎨",
+      "sourceName": "The Verge AI",
+      "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence",
+      "publishedAt": "2026-11-30T19:00:00.000Z",
+      "colorTheme": "lavender"
+    },
+    {
+      "id": "2026-12-01-04",
+      "title": "ผลสำรวจชี้ทีมพัฒนาซอฟต์แวร์หันมาใช้ AI ช่วยเขียน Unit Test มากขึ้น",
+      "summary": "แทนที่จะให้ AI เขียนโค้ดหลักอย่างเดียว หลายบริษัทเริ่มใช้ AI ช่วยสร้างเคสทดสอบขอบเขตต่างๆ เพื่อดักบั๊กก่อนขึ้นระบบจริง",
+      "keyTakeaway": "AI ช่วยยกระดับคุณภาพโค้ดและการทดสอบมากกว่าแค่ความเร็ว",
+      "category": "Research",
+      "emoji": "🧪",
+      "sourceName": "Ars Technica AI",
+      "sourceUrl": "https://arstechnica.com/ai/",
+      "publishedAt": "2026-11-30T15:30:00.000Z",
+      "colorTheme": "sky"
+    },
+    {
+      "id": "2026-12-01-05",
+      "title": "สมาคมสำนักข่าวหารือโมเดลแบ่งรายได้จากการนำบทความไปสรุปด้วย AI",
+      "summary": "สำนักข่าวหลายแห่งเสนอระบบลิขสิทธิ์แบบจ่ายตามจำนวนครั้งที่ AI ดึงข้อมูลไปอ้างอิง เพื่อสร้างสมดุลระหว่างผู้ผลิตข่าวและผู้พัฒนา AI",
+      "keyTakeaway": "โมเดลธุรกิจระหว่างสื่อกับ AI กำลังปรับตัวสู่การแบ่งปันรายได้",
+      "category": "Policy",
+      "emoji": "📰",
+      "sourceName": "MIT Technology Review",
+      "sourceUrl": "https://www.technologyreview.com/topic/artificial-intelligence/",
+      "publishedAt": "2026-11-30T11:45:00.000Z",
+      "colorTheme": "butter"
+    }
+  ]
+}
