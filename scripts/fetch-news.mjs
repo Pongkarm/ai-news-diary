@@ -41,7 +41,11 @@ const RESPONSE_SCHEMA = {
           },
           summary: {
             type: 'string',
-            description: '2-3 sentences in natural, easy-to-read Thai summarizing the news.',
+            description: '2 short sentences in natural Thai for 10-second quick reading.',
+          },
+          deepDive: {
+            type: 'string',
+            description: '3-4 sentences in natural Thai explaining deeper context, technical/industry details, and impact.',
           },
           keyTakeaway: {
             type: 'string',
@@ -54,6 +58,10 @@ const RESPONSE_SCHEMA = {
           emoji: {
             type: 'string',
             description: 'Single cute relevant emoji.',
+          },
+          isMustRead: {
+            type: 'boolean',
+            description: 'True ONLY for the top 1-2 biggest/most impactful stories of the day.',
           },
           sourceName: {
             type: 'string',
@@ -71,9 +79,11 @@ const RESPONSE_SCHEMA = {
         required: [
           'title',
           'summary',
+          'deepDive',
           'keyTakeaway',
           'category',
           'emoji',
+          'isMustRead',
           'sourceName',
           'sourceUrl',
           'publishedAt',
@@ -139,7 +149,6 @@ async function fetchAllFeeds() {
   const results = await Promise.all(RSS_FEEDS.map((feed) => fetchSingleFeed(parser, feed)));
   const merged = results.flat();
 
-  // Deduplicate by URL
   const seen = new Set();
   const unique = [];
   for (const item of merged) {
@@ -149,10 +158,8 @@ async function fetchAllFeeds() {
     }
   }
 
-  // Sort newest first
   unique.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
-  // Prefer last 48 hours; fallback to top 35 latest items
   const cutoff = Date.now() - 48 * 60 * 60 * 1000;
   const recent = unique.filter((item) => {
     const ts = new Date(item.publishedAt).getTime();
@@ -181,9 +188,14 @@ async function summarizeWithGemini(candidates, todayStr) {
 จากรายการข่าว AI ด้านล่าง (ประจำวันที่ ${todayStr}) ให้คัดเลือก 8 ถึง 12 ข่าวที่สำคัญ น่าสนใจ และหลากหลายหมวดหมู่ที่สุด (Model, Tools, Research, Business, Policy)
 
 ข้อกำหนด:
-1. เขียนหัวข้อ (title), เนื้อหาสรุป 2-3 ประโยค (summary), และข้อคิด/สรุปสั้น 1 ประโยค (keyTakeaway) เป็นภาษาไทยที่เป็นธรรมชาติ อ่านง่าย น่าอ่านยามเช้า
-2. ห้ามเปลี่ยนหรือแต่ง URL ใหม่เด็ดขาด ต้องใช้ sourceUrl และ sourceName ตรงตามรายการที่ให้เท่านั้น
-3. moodNote ให้เขียนทักทายยามเช้าสั้นๆ เป็นภาษาไทย 1 ประโยคพร้อมอิโมจิน่ารัก 1-2 ตัว
+1. เขียนเป็นภาษาไทยที่เป็นธรรมชาติ อ่านง่าย น่าอ่านยามเช้า:
+   - title: หัวข้อข่าวกระชับน่าสนใจ
+   - summary: สรุปสั้น 10 วินาที (2 ประโยค)
+   - deepDive: อธิบายเจาะลึกเพิ่มเติม 3-4 ประโยค ทั้งบริบทและผลกระทบต่อผู้ใช้หรือวงการ
+   - keyTakeaway: ประโยคสั้น 1 ประโยคสรุปว่าเรื่องนี้สำคัญยังไง
+2. ตั้งค่า isMustRead: true เฉพาะข่าวที่ใหญ่และสำคัญที่สุดเพียง 1-2 ข่าวของวันนี้เท่านั้น (ข่าวอื่นเป็น false)
+3. ห้ามเปลี่ยนหรือแต่ง URL ใหม่เด็ดขาด ต้องใช้ sourceUrl และ sourceName ตรงตามรายการที่ให้เท่านั้น
+4. moodNote ให้เขียนทักทายยามเช้าสั้นๆ เป็นภาษาไทย 1 ประโยคพร้อมอิโมจิน่ารัก 1-2 ตัว
 
 รายการข่าวต้นฉบับ:
 ${JSON.stringify(candidates, null, 2)}`;
@@ -230,18 +242,23 @@ async function main() {
 
   const aiResult = await summarizeWithGemini(candidates, todayStr);
 
-  // Validate sourceUrls against actual fetched RSS items
   const validUrls = new Map(candidates.map((c) => [c.sourceUrl, c]));
+  let mustReadCount = 0;
+
   const validItems = (aiResult.items || [])
     .filter((item) => validUrls.has(item.sourceUrl))
     .slice(0, 12)
     .map((item, idx) => {
       const original = validUrls.get(item.sourceUrl);
       const seq = String(idx + 1).padStart(2, '0');
+      const allowMustRead = Boolean(item.isMustRead) && mustReadCount < 2;
+      if (allowMustRead) mustReadCount += 1;
+
       return {
         id: `${todayStr}-${seq}`,
         title: item.title,
         summary: item.summary,
+        deepDive: item.deepDive || '',
         keyTakeaway: item.keyTakeaway,
         category: item.category,
         emoji: item.emoji || '✨',
@@ -249,6 +266,7 @@ async function main() {
         sourceUrl: original.sourceUrl,
         publishedAt: original.publishedAt,
         colorTheme: PASTEL_THEMES[idx % PASTEL_THEMES.length],
+        isMustRead: allowMustRead,
       };
     });
 
@@ -268,7 +286,6 @@ async function main() {
   const digestPath = path.join(DATA_DIR, `${todayStr}.json`);
   await fs.writeFile(digestPath, JSON.stringify(digest, null, 2) + '\n', 'utf8');
 
-  // Update index.json
   const indexPath = path.join(DATA_DIR, 'index.json');
   let indexData = { updatedAt: new Date().toISOString(), dates: [] };
   try {
@@ -292,7 +309,7 @@ async function main() {
   };
   await fs.writeFile(indexPath, JSON.stringify(updatedIndex, null, 2) + '\n', 'utf8');
 
-  console.log(`✅ บันทึกข่าว ${validItems.length} การ์ดลง ${digestPath} เรียบร้อยแล้ว!`);
+  console.log(`✅ บันทึกข่าว ${validItems.length} การ์ด (🔥 ${mustReadCount} ข่าวใหญ่) ลง ${digestPath} เรียบร้อยแล้ว!`);
 }
 
 main().catch((err) => {

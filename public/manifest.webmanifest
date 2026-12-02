@@ -1,0 +1,31 @@
+{
+  "name": "AI News Diary — สรุปข่าว AI ยามเช้า",
+  "short_name": "AI News Diary",
+  "description": "สมุดสรุปข่าว AI ยามเช้า อัปเดตอัตโนมัติทุกวันเวลา 05:30 น. ในการ์ดสีพาสเทลน่ารัก",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFFBF5",
+  "theme_color": "#FFFBF5",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

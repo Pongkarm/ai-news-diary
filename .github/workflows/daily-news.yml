@@ -45,6 +45,20 @@ jobs:
           fi
           npm run fetch-news
 
+      - name: Generate Sunday Weekly Recap
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            exit 0
+          fi
+          if [ "$(TZ=Asia/Bangkok date +%u)" = "7" ]; then
+            echo "🗓️ วันอาทิตย์ — กำลังสร้างสรุปข่าว AI ประจำสัปดาห์..."
+            npm run generate-weekly
+          else
+            echo "ℹ️ ไม่ใช่วันอาทิตย์ — ข้ามการสร้างสรุปรายสัปดาห์"
+          fi
+
       - name: Commit updated news data
         run: |
           git config user.name "github-actions[bot]"
@@ -88,3 +102,23 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  notify-line:
+    needs: deploy
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && needs.deploy.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Send LINE Morning Digest
+        env:
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
+          SITE_URL: https://pongkarm.github.io/ai-news-diary/
+        run: npm run notify-line

@@ -5,14 +5,101 @@
   --font-display: "Mali", "Noto Sans Thai", system-ui, sans-serif;
 }
 
+/* Theme CSS Variables */
+:root,
+[data-theme="cream"] {
+  --bg-page: #fffbf5;
+  --bg-dot: #e7dccb;
+  --bg-sidebar: rgba(255, 250, 242, 0.96);
+  --bg-surface: rgba(255, 255, 255, 0.85);
+  --bg-surface-hover: #ffffff;
+  --bg-banner-from: #fff5ee;
+  --bg-banner-via: #fffaf3;
+  --bg-banner-to: #f4f7ff;
+  --border-soft: #ece1d2;
+  --border-accent: #efb89c;
+  --bg-accent: #ffeae0;
+  --text-accent: #7b3a22;
+  --text-primary: #3d332e;
+  --text-secondary: #5c514a;
+  --text-muted: #8a7d74;
+  --pill-bg: #f4ece1;
+  --pill-text: #6f635b;
+  --scroll-thumb: #e3d6c5;
+}
+
+[data-theme="sakura"] {
+  --bg-page: #fff7fa;
+  --bg-dot: #f1d4e0;
+  --bg-sidebar: rgba(255, 245, 250, 0.96);
+  --bg-surface: rgba(255, 255, 255, 0.86);
+  --bg-surface-hover: #ffffff;
+  --bg-banner-from: #ffeef5;
+  --bg-banner-via: #fff7fa;
+  --bg-banner-to: #f4f0ff;
+  --border-soft: #f2dbe5;
+  --border-accent: #f0a8c4;
+  --bg-accent: #ffe3ee;
+  --text-accent: #8c2d52;
+  --text-primary: #422b35;
+  --text-secondary: #634854;
+  --text-muted: #937684;
+  --pill-bg: #f8e7ef;
+  --pill-text: #7a5263;
+  --scroll-thumb: #eacad8;
+}
+
+[data-theme="matcha"] {
+  --bg-page: #f6fbf7;
+  --bg-dot: #d3e7d8;
+  --bg-sidebar: rgba(242, 250, 244, 0.96);
+  --bg-surface: rgba(255, 255, 255, 0.86);
+  --bg-surface-hover: #ffffff;
+  --bg-banner-from: #eaf7ee;
+  --bg-banner-via: #f5fbf7;
+  --bg-banner-to: #eef6ff;
+  --border-soft: #d7e8dc;
+  --border-accent: #9fd3b1;
+  --bg-accent: #ddf3e4;
+  --text-accent: #1f5c3a;
+  --text-primary: #263b2e;
+  --text-secondary: #435c4d;
+  --text-muted: #6e8777;
+  --pill-bg: #e3f1e7;
+  --pill-text: #3d634b;
+  --scroll-thumb: #c4decb;
+}
+
+[data-theme="night"] {
+  --bg-page: #181722;
+  --bg-dot: #2b293b;
+  --bg-sidebar: rgba(28, 27, 40, 0.97);
+  --bg-surface: rgba(38, 36, 54, 0.88);
+  --bg-surface-hover: #2f2d43;
+  --bg-banner-from: #272438;
+  --bg-banner-via: #222032;
+  --bg-banner-to: #1f2738;
+  --border-soft: #333147;
+  --border-accent: #8f77c9;
+  --bg-accent: #362e52;
+  --text-accent: #dfd2ff;
+  --text-primary: #f1edf9;
+  --text-secondary: #cac3dc;
+  --text-muted: #958eaf;
+  --pill-bg: #2c2a3f;
+  --pill-text: #bfb8d4;
+  --scroll-thumb: #403d59;
+}
+
 @layer base {
   body {
     font-family: var(--font-sans);
-    background-color: #fffbf5;
-    background-image: radial-gradient(#e7dccb 1.1px, transparent 1.1px);
+    background-color: var(--bg-page);
+    background-image: radial-gradient(var(--bg-dot) 1.1px, transparent 1.1px);
     background-size: 22px 22px;
-    color: #3f3834;
+    color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
+    transition: background-color 220ms ease, color 220ms ease;
   }
 
   h1,
@@ -23,7 +110,7 @@
   }
 }
 
-/* Pastel card themes (Soft Pastel & Cozy Stationery) */
+/* Pastel card themes (Light Modes) */
 .card-peach {
   background-color: #fff2eb;
   border-color: #f8d4c3;
@@ -89,6 +176,72 @@
   border-color: #eed897;
 }
 
+/* Cozy Night Mode pastel card overrides */
+[data-theme="night"] .card-peach {
+  background-color: #2d2329;
+  border-color: #5d3e46;
+}
+[data-theme="night"] .card-peach .badge-pastel {
+  background-color: #4b313a;
+  color: #ffd3c4;
+}
+[data-theme="night"] .card-peach .takeaway-pastel {
+  background-color: rgba(24, 21, 31, 0.58);
+  border-color: #5d3e46;
+}
+
+[data-theme="night"] .card-mint {
+  background-color: #1f2b29;
+  border-color: #36564d;
+}
+[data-theme="night"] .card-mint .badge-pastel {
+  background-color: #2a4740;
+  color: #bcefd3;
+}
+[data-theme="night"] .card-mint .takeaway-pastel {
+  background-color: rgba(20, 26, 28, 0.58);
+  border-color: #36564d;
+}
+
+[data-theme="night"] .card-lavender {
+  background-color: #262336;
+  border-color: #4c4370;
+}
+[data-theme="night"] .card-lavender .badge-pastel {
+  background-color: #3c345b;
+  color: #dfd4ff;
+}
+[data-theme="night"] .card-lavender .takeaway-pastel {
+  background-color: rgba(22, 20, 34, 0.58);
+  border-color: #4c4370;
+}
+
+[data-theme="night"] .card-sky {
+  background-color: #1f2836;
+  border-color: #374e6e;
+}
+[data-theme="night"] .card-sky .badge-pastel {
+  background-color: #2c3f5b;
+  color: #c7e2ff;
+}
+[data-theme="night"] .card-sky .takeaway-pastel {
+  background-color: rgba(19, 24, 34, 0.58);
+  border-color: #374e6e;
+}
+
+[data-theme="night"] .card-butter {
+  background-color: #2b2720;
+  border-color: #5b4d30;
+}
+[data-theme="night"] .card-butter .badge-pastel {
+  background-color: #473c24;
+  color: #ffe8a8;
+}
+[data-theme="night"] .card-butter .takeaway-pastel {
+  background-color: rgba(24, 22, 20, 0.58);
+  border-color: #5b4d30;
+}
+
 /* Smooth accordion drawer for hidden source link */
 .source-drawer {
   display: grid;
@@ -115,6 +268,6 @@
   background: transparent;
 }
 .diary-scroll::-webkit-scrollbar-thumb {
-  background: #e3d6c5;
+  background: var(--scroll-thumb);
   border-radius: 9999px;
 }

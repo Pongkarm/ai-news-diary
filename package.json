@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "fetch-news": "node scripts/fetch-news.mjs"
+    "fetch-news": "node scripts/fetch-news.mjs",
+    "generate-weekly": "node scripts/generate-weekly.mjs",
+    "notify-line": "node scripts/notify-line.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",
