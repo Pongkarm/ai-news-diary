@@ -2,8 +2,10 @@ name: Daily AI News & Deploy to GitHub Pages
 
 on:
   schedule:
-    # 22:30 UTC = 05:30 น. เวลาประเทศไทย (UTC+7)
-    - cron: '30 22 * * *'
+    # 22:23 UTC = 05:23 น. เวลาประเทศไทย (UTC+7) — รอบหลัก (นอกช่วงพีคต้นชั่วโมง)
+    - cron: '23 22 * * *'
+    # 23:17 UTC = 06:17 น. เวลาประเทศไทย (UTC+7) — รอบสำรอง (ทำงานเฉพาะถ้า 05:23 ตกหล่น)
+    - cron: '17 23 * * *'
   workflow_dispatch:
   push:
     branches:
@@ -22,6 +24,8 @@ jobs:
   fetch-news:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    outputs:
+      did_update: ${{ steps.fetch.outputs.did_update }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -36,22 +40,31 @@ jobs:
         run: npm ci
 
       - name: Fetch and summarize AI news
+        id: fetch
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then
             echo "⚠️ ไม่พบ GEMINI_API_KEY ใน GitHub Secrets — ข้ามการดึงข่าวรอบนี้"
+            echo "did_update=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+
+          TODAY=$(TZ=Asia/Bangkok date +'%Y-%m-%d')
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "public/data/${TODAY}.json" ]; then
+            echo "ℹ️ มีข้อมูลข่าวประจำวันที่ ${TODAY} แล้ว — ข้ามรอบสำรองเพื่อไม่ให้ส่งซ้ำ"
+            echo "did_update=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
           npm run fetch-news
+          echo "did_update=true" >> "$GITHUB_OUTPUT"
 
       - name: Generate Sunday Weekly Recap
+        if: steps.fetch.outputs.did_update == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          if [ -z "$GEMINI_API_KEY" ]; then
-            exit 0
-          fi
           if [ "$(TZ=Asia/Bangkok date +%u)" = "7" ]; then
             echo "🗓️ วันอาทิตย์ — กำลังสร้างสรุปข่าว AI ประจำสัปดาห์..."
             npm run generate-weekly
@@ -60,6 +73,7 @@ jobs:
           fi
 
       - name: Commit updated news data
+        if: steps.fetch.outputs.did_update == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -73,7 +87,7 @@ jobs:
 
   deploy:
     needs: fetch-news
-    if: always() && (needs.fetch-news.result == 'success' || needs.fetch-news.result == 'skipped')
+    if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (needs.fetch-news.result == 'success' && needs.fetch-news.outputs.did_update == 'true'))
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -104,8 +118,8 @@ jobs:
         uses: actions/deploy-pages@v4
 
   notify-line:
-    needs: deploy
-    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && needs.deploy.result == 'success'
+    needs: [fetch-news, deploy]
+    if: needs.deploy.result == 'success' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && needs.fetch-news.outputs.did_update == 'true'))
     runs-on: ubuntu-latest
     steps:
       - name: Checkout latest repository
