@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ai-news-diary-v2';
+const CACHE_NAME = 'ai-news-diary-v3';
 const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
@@ -28,10 +28,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for JSON news data so morning updates arrive immediately
+  // Network-first (no HTTP cache) for JSON news data so morning updates arrive immediately
   if (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-store' })
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();

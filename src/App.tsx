@@ -87,8 +87,8 @@ export function App() {
       setErrorMsg(null);
       try {
         const [dailyRes, weeklyRes] = await Promise.all([
-          fetch('./data/index.json'),
-          fetch('./data/weekly/index.json').catch(() => null),
+          fetch('./data/index.json', { cache: 'no-store' }),
+          fetch('./data/weekly/index.json', { cache: 'no-store' }).catch(() => null),
         ]);
 
         if (!dailyRes.ok) {
@@ -130,13 +130,37 @@ export function App() {
     };
   }, []);
 
+  // Sync when user navigates via #date=YYYY-MM-DD link
+  useEffect(() => {
+    const onHashChange = () => {
+      const hashDate = readDateFromHash();
+      if (hashDate && indexData?.dates.some((d) => d.date === hashDate)) {
+        setViewMode('daily');
+        setSelectedDate(hashDate);
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [indexData]);
+
   // Load selected date's digest
   useEffect(() => {
     if (!selectedDate) return;
     let cancelled = false;
 
     if (viewMode === 'daily') {
-      window.location.hash = `date=${selectedDate}`;
+      const latestDate = indexData?.dates[0]?.date;
+      if (latestDate && selectedDate === latestDate) {
+        if (window.location.hash) {
+          window.history.replaceState(
+            null,
+            '',
+            window.location.pathname + window.location.search
+          );
+        }
+      } else {
+        window.location.hash = `date=${selectedDate}`;
+      }
     }
     setSelectedCategory('ALL');
     setSearchQuery('');
@@ -152,7 +176,7 @@ export function App() {
       setIsLoadingDigest(true);
       setErrorMsg(null);
       try {
-        const res = await fetch(`./data/${selectedDate}.json`);
+        const res = await fetch(`./data/${selectedDate}.json`, { cache: 'no-store' });
         if (!res.ok) {
           throw new Error(`ไม่พบข้อมูลข่าวของวันที่ ${selectedDate}`);
         }
@@ -175,7 +199,7 @@ export function App() {
     return () => {
       cancelled = true;
     };
-  }, [selectedDate, viewMode]);
+  }, [selectedDate, viewMode, indexData]);
 
   // Load selected weekly recap
   useEffect(() => {
@@ -193,7 +217,9 @@ export function App() {
       setIsLoadingWeekly(true);
       setErrorMsg(null);
       try {
-        const res = await fetch(`./data/weekly/${selectedWeek}.json`);
+        const res = await fetch(`./data/weekly/${selectedWeek}.json`, {
+          cache: 'no-store',
+        });
         if (!res.ok) {
           throw new Error(`ไม่พบสรุปรายสัปดาห์ ${selectedWeek}`);
         }
