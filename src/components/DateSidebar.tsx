@@ -90,7 +90,7 @@ export function DateSidebar({
 
             <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--border-accent)] bg-[var(--bg-accent)] px-3 py-1 text-[11px] font-medium text-[var(--text-accent)]">
               <Clock className="h-3 w-3" />
-              <span>อัปเดตทุกเช้า 05:30 น.</span>
+              <span>อัปเดตทุกเช้า 06:17 น.</span>
             </div>
           </div>
 

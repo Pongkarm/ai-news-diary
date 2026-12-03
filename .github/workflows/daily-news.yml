@@ -2,10 +2,10 @@ name: Daily AI News & Deploy to GitHub Pages
 
 on:
   schedule:
-    # 22:23 UTC = 05:23 น. เวลาประเทศไทย (UTC+7) — รอบหลัก (นอกช่วงพีคต้นชั่วโมง)
-    - cron: '23 22 * * *'
-    # 23:17 UTC = 06:17 น. เวลาประเทศไทย (UTC+7) — รอบสำรอง (ทำงานเฉพาะถ้า 05:23 ตกหล่น)
+    # 23:17 UTC = 06:17 น. เวลาประเทศไทย (UTC+7) — รอบหลัก (นอกช่วงพีคต้นชั่วโมง)
     - cron: '17 23 * * *'
+    # 23:47 UTC = 06:47 น. เวลาประเทศไทย (UTC+7) — รอบสำรอง (ทำงานเฉพาะถ้า 06:17 ตกหล่น)
+    - cron: '47 23 * * *'
   workflow_dispatch:
   push:
     branches:
@@ -95,6 +95,8 @@ jobs:
     steps:
       - name: Checkout latest repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -124,6 +126,8 @@ jobs:
     steps:
       - name: Checkout latest repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
