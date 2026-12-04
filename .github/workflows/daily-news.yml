@@ -6,7 +6,13 @@ on:
     - cron: '17 23 * * *'
     # 23:47 UTC = 06:47 น. เวลาประเทศไทย (UTC+7) — รอบสำรอง (ทำงานเฉพาะถ้า 06:17 ตกหล่น)
     - cron: '47 23 * * *'
+  # ตัวจับเวลาภายนอก (launchd บน Mac) ยิงตรงนี้ทุกเช้า เพราะ schedule ของ GitHub อาจตกหล่น
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'ดึงข่าวใหม่แม้มีข้อมูลของวันนี้แล้ว (จะส่งไลน์ซ้ำ)'
+        type: boolean
+        default: false
   push:
     branches:
       - main
@@ -51,8 +57,8 @@ jobs:
           fi
 
           TODAY=$(TZ=Asia/Bangkok date +'%Y-%m-%d')
-          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "public/data/${TODAY}.json" ]; then
-            echo "ℹ️ มีข้อมูลข่าวประจำวันที่ ${TODAY} แล้ว — ข้ามรอบสำรองเพื่อไม่ให้ส่งซ้ำ"
+          if [ "${{ inputs.force }}" != "true" ] && [ -f "public/data/${TODAY}.json" ]; then
+            echo "ℹ️ มีข้อมูลข่าวประจำวันที่ ${TODAY} แล้ว — ข้ามรอบนี้เพื่อไม่ให้ส่งซ้ำ"
             echo "did_update=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -121,7 +127,7 @@ jobs:
 
   notify-line:
     needs: [fetch-news, deploy]
-    if: needs.deploy.result == 'success' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && needs.fetch-news.outputs.did_update == 'true'))
+    if: needs.deploy.result == 'success' && needs.fetch-news.outputs.did_update == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout latest repository
