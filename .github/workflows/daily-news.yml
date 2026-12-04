@@ -35,6 +35,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # ใช้ main ล่าสุด เพื่อให้เห็นข่าวที่รอบก่อนหน้าเพิ่ง commit (กันดึง/ส่งไลน์ซ้ำเมื่อมีหลายรอบต่อคิว)
+          ref: main
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
