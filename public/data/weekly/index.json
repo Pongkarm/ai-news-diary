@@ -1,6 +1,11 @@
 {
-  "updatedAt": "2026-12-12T23:17:41.661Z",
+  "updatedAt": "2026-12-19T23:27:48.505Z",
   "weeks": [
+    {
+      "weekId": "2026-W51",
+      "dateRangeLabel": "14 ธ.ค. – 20 ธ.ค. 2569",
+      "trendCount": 4
+    },
     {
       "weekId": "2026-W50",
       "dateRangeLabel": "7 ธ.ค. – 13 ธ.ค. 2569",

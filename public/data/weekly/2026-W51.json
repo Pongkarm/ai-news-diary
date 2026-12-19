@@ -1,0 +1,67 @@
+{
+  "weekId": "2026-W51",
+  "dateRangeLabel": "14 ธ.ค. – 20 ธ.ค. 2569",
+  "generatedAt": "2026-12-19T23:27:48.503Z",
+  "overview": "สัปดาห์นี้วงการ AI ร้อนระอุด้วยการเปิดตัวโมเดลและฟีเจอร์ล้ำสมัยจากบรรดายักษ์ใหญ่ เช่น OpenAI กับฟีเจอร์แชทวิดีโอเรียลไทม์และโมเดล GPT-6.3 Astra ขณะที่ Google ส่ง Gemini Helium และเปิดตัวโมเดลไซเบอร์อย่าง Titanium ด้านหน่วยงานภาครัฐและกลุ่มสิทธิเริ่มเข้ามาตรวจสอบและควบคุมความปลอดภัยของ AI อย่างเข้มงวดมากขึ้น",
+  "trends": [
+    {
+      "title": "Multimodal & Voice Interaction",
+      "description": "การพัฒนาฟีเจอร์โต้ตอบด้วยเสียงความเร็วสูงและวิดีโอแบบเรียลไทม์ เช่น Skydive และ Live Video Chat บน ChatGPT",
+      "emoji": "📹",
+      "colorTheme": "peach"
+    },
+    {
+      "title": "AI Agents & Computer Use",
+      "description": "การขยายขีดความสามารถของ AI Agent ให้สามารถควบคุมคอมพิวเตอร์และทำงานแทนผู้ใช้ได้หลากหลายแพลตฟอร์มยิ่งขึ้น",
+      "emoji": "💻",
+      "colorTheme": "mint"
+    },
+    {
+      "title": "Regulatory & Antitrust Scrutiny",
+      "description": "ภาครัฐและหน่วยงานกำกับดูแลทั้ง FTC, DOJ และวุฒิสภาสหรัฐฯ เริ่มเข้าควบคุมและตรวจสอบดีลควบรวมรวมถึงนโยบายความปลอดภัย",
+      "emoji": "⚖️",
+      "colorTheme": "lavender"
+    },
+    {
+      "title": "Specialized & Lightweight Models",
+      "description": "การเปิดตัวโมเดลขนาดเล็กและโมเดลเฉพาะทาง เช่น Gemini Helium และ Google Titanium สำหรับงานไซเบอร์ซีเคียวริตี้",
+      "emoji": "🎈",
+      "colorTheme": "sky"
+    }
+  ],
+  "topStories": [
+    {
+      "title": "OpenAI เปิดตัว GPT-6.3 Astra ที่เข้าใจวิดีโอและเสียงได้โดยตรงเป็นครั้งแรก",
+      "whyItMatters": "ถือเป็นก้าวกระโดดครั้งสำคัญในการประมวลผลสื่อแบบ Native ทำให้ AI เข้าใจบริบทของมัลติมีเดียได้อย่างแม่นยำไร้รอยต่อ",
+      "sourceName": "The Verge AI",
+      "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+      "date": "2026-12-14",
+      "emoji": "🎬"
+    },
+    {
+      "title": "Google เปิดตัว Titanium โมเดล AI ระดับแนวหน้าเฉพาะทางด้านไซเบอร์",
+      "whyItMatters": "เป็นการยกระดับการใช้ AI ในการป้องกันภัยคุกคามทางไซเบอร์ระดับองค์กรและค้นหาช่องโหว่ Zero-day สำคัญได้สำเร็จ",
+      "sourceName": "TechCrunch AI",
+      "sourceUrl": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
+      "date": "2026-12-17",
+      "emoji": "🛡️"
+    },
+    {
+      "title": "4 รัฐในสหรัฐฯ รวมตัวยื่นฟ้องยักษ์ใหญ่ AI หวังเบรกการพัฒนาที่เสี่ยงต่อสาธารณะ",
+      "whyItMatters": "สะท้อนถึงแรงกดดันทางกฎหมายที่เพิ่มสูงขึ้น โดยหน่วยงานรัฐเริ่มนำกฎหมายที่มีอยู่มาใช้ควบคุมความเสี่ยงจากโมเดล AI",
+      "sourceName": "The Verge AI",
+      "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity",
+      "date": "2026-12-17",
+      "emoji": "⚖️"
+    },
+    {
+      "title": "Anthropic ทุ่มงบ 100 ล้านดอลลาร์ชวนนักวิทยาศาสตร์ร่วมทดสอบผลงานวิจัยชีววิทยาจาก Claude",
+      "whyItMatters": "แสดงให้เห็นศักยภาพของ AI ในการสร้างสมมติฐานทางวิทยาศาสตร์ และความพยายามดึงมนุษย์เข้ามาตรวจสอบความถูกต้องในโลกจริง",
+      "sourceName": "The Verge AI",
+      "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+      "date": "2026-12-20",
+      "emoji": "🧬"
+    }
+  ],
+  "watchNextWeek": "จับตาดูความเคลื่อนไหวของมาตรการกำกับดูแลจากภาครัฐ รวมถึงทิศทางของฟีเจอร์ AI Agent และเสียงตอบรับของผู้ใช้ต่อการใช้งานบนเดสก์ท็อปข้ามค่าย"
+}
